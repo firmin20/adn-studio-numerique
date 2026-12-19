@@ -25,17 +25,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
       <div className="relative w-full max-w-lg bg-[#0e1017] border border-violet-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-purple-950/50">
         
-        {/* Close Button */}
+        {/* Close Button - 44x44px touch target */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+          className="absolute top-4 right-4 sm:top-5 sm:right-5 w-11 h-11 rounded-xl bg-neutral-900 text-neutral-400 hover:text-white transition-colors flex items-center justify-center cursor-pointer"
           aria-label="Fermer"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Header */}
-        <div className="text-left mb-6">
+        <div className="text-left mb-6 pr-8">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-950/80 border border-violet-500/30 text-violet-300 text-xs font-semibold mb-2">
             <ShieldCheck className="w-3.5 h-3.5 text-violet-400" />
             <span>Finalisation de ta commande</span>
@@ -79,27 +79,27 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
         {/* Action Buttons */}
         <div className="space-y-3">
-          {/* Action Button: Direct Checkout Maketou */}
+          {/* Action Button: Direct Checkout Maketou - minimum 50px touch target */}
           <a
             href={CHECKOUT_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
-            className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:via-indigo-500 hover:to-blue-500 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-violet-950/40 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+            className="w-full min-h-[50px] py-3.5 sm:py-4 px-6 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:via-indigo-500 hover:to-blue-500 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-violet-950/40 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
           >
             <span>Accéder directement au Checkout Maketou</span>
-            <ArrowRight className="w-5 h-5" />
+            <ArrowRight className="w-5 h-5 flex-shrink-0" />
           </a>
 
-          {/* Alternative WhatsApp Assistance */}
+          {/* Alternative WhatsApp Assistance - minimum 46px touch target */}
           <a
             href={whatsappOrderUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
-            className="w-full py-3 px-5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full min-h-[46px] py-3 px-5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer text-center"
           >
-            <MessageCircle className="w-4 h-4 text-emerald-400" />
+            <MessageCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
             <span>Assistance commande sur WhatsApp (+237 696 019 303)</span>
           </a>
         </div>

@@ -151,7 +151,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090a0f] text-neutral-100 flex flex-col font-sans selection:bg-purple-600 selection:text-white antialiased overflow-x-hidden">
+    <div className="min-h-screen bg-[#090a0f] text-neutral-100 flex flex-col font-sans selection:bg-purple-600 selection:text-white antialiased overflow-x-hidden w-full max-w-full">
       {/* 1. Header Sticky */}
       <Header
         onOpenCheckout={handleOpenCheckout}

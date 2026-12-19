@@ -89,7 +89,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full bg-neutral-800/80 hover:bg-neutral-700 text-neutral-400 hover:text-white transition-colors"
+            className="w-9 h-9 rounded-full bg-neutral-800/80 hover:bg-neutral-700 text-neutral-400 hover:text-white transition-colors flex items-center justify-center cursor-pointer"
             aria-label="Fermer la vidéo"
           >
             <X className="w-4 h-4" />
@@ -168,10 +168,10 @@ export const VideoModal: React.FC<VideoModalProps> = ({
                 </div>
                 <button
                   onClick={() => setIsMuted(!isMuted)}
-                  className="p-1 rounded bg-black/60 text-neutral-300 hover:text-white"
+                  className="w-9 h-9 rounded-lg bg-black/70 text-neutral-300 hover:text-white flex items-center justify-center cursor-pointer"
                   aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
                 >
-                  {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                  {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                 </button>
               </div>
             </div>
@@ -185,10 +185,10 @@ export const VideoModal: React.FC<VideoModalProps> = ({
               onClose();
               onOpenCheckout();
             }}
-            className="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white shadow-lg shadow-purple-900/40 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.98]"
+            className="w-full min-h-[48px] py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white shadow-lg shadow-purple-900/40 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.98]"
           >
             <span>Obtenir ma formation à 4 999 FCFA</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 flex-shrink-0" />
           </button>
           <p className="text-center text-[10px] text-neutral-400">
             Accès instantané aux 5 modules & bonus après confirmation

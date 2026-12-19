@@ -69,19 +69,21 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCheckout, isOfferExpired }
             <span className="font-bold">{currentPrice.toLocaleString('fr-FR')} FCFA</span>
           </button>
 
-          {/* Mobile CTA compact */}
+          {/* Mobile CTA compact - minimum 44px touch target */}
           <button
             onClick={onOpenCheckout}
-            className="sm:hidden px-3.5 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-xs font-semibold shadow-sm shadow-violet-600/30 whitespace-nowrap active:scale-95 transition-transform"
+            className="sm:hidden min-h-[44px] px-3.5 py-2.5 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-xs font-semibold shadow-sm shadow-violet-600/30 whitespace-nowrap active:scale-95 transition-transform inline-flex items-center justify-center"
+            aria-label={`Obtenir la formation à ${currentPrice.toLocaleString('fr-FR')} FCFA`}
           >
             Obtenir · {currentPrice.toLocaleString('fr-FR')} F
           </button>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Menu Toggle - 44x44px touch target */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800/60 focus:outline-none"
-            aria-label="Menu"
+            className="md:hidden w-11 h-11 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800/60 focus:outline-none inline-flex items-center justify-center cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -90,24 +92,24 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCheckout, isOfferExpired }
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0e1017] border-b border-neutral-800 px-5 py-4 space-y-3">
+        <div className="md:hidden bg-[#0e1017] border-b border-neutral-800 px-4 py-4 space-y-1">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-medium text-neutral-300 hover:text-purple-400 py-1.5"
+              className="min-h-[44px] flex items-center px-3 py-2 text-sm font-medium text-neutral-300 hover:text-white hover:bg-neutral-800/40 rounded-lg transition-colors"
             >
               {link.label}
             </a>
           ))}
-          <div className="pt-2 border-t border-neutral-800">
+          <div className="pt-3 mt-2 border-t border-neutral-800/80">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenCheckout();
               }}
-              className="w-full py-2.5 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 text-white text-sm font-semibold text-center flex items-center justify-center gap-2"
+              className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 text-white text-sm font-semibold text-center flex items-center justify-center gap-2 shadow-lg shadow-purple-950/40 active:scale-98 transition-all cursor-pointer"
             >
               <span>Accéder à la formation</span>
               <ArrowRight className="w-4 h-4" />

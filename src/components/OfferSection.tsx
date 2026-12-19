@@ -57,44 +57,44 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onOpenCheckout, coun
 
           {/* Real-time Countdown Timer or Expired State */}
           {!isExpired ? (
-            <div className="mb-8">
-              <div className="flex items-center justify-center gap-2 sm:gap-4 mb-4">
+            <div className="mb-8 w-full max-w-lg mx-auto">
+              <div className="flex items-center justify-center gap-1 sm:gap-3 mb-4 max-w-full overflow-hidden">
                 {/* Days */}
-                <div className="p-3 sm:p-4 rounded-xl bg-neutral-900/90 border border-neutral-800 min-w-[65px] sm:min-w-[80px]">
-                  <span className="text-xl sm:text-3xl font-extrabold text-white font-mono block tabular-nums">
+                <div className="p-2 sm:p-4 rounded-xl bg-neutral-900/90 border border-neutral-800 flex-1 min-w-[54px] max-w-[80px]">
+                  <span className="text-lg sm:text-3xl font-extrabold text-white font-mono block tabular-nums">
                     {String(countdown.days).padStart(2, '0')}
                   </span>
-                  <span className="text-[10px] sm:text-xs text-neutral-400 uppercase font-medium">Jours</span>
+                  <span className="text-[9px] sm:text-xs text-neutral-400 uppercase font-medium">Jours</span>
                 </div>
 
-                <span className="text-xl sm:text-2xl font-bold text-neutral-600">:</span>
+                <span className="text-sm sm:text-2xl font-bold text-neutral-600">:</span>
 
                 {/* Hours */}
-                <div className="p-3 sm:p-4 rounded-xl bg-neutral-900/90 border border-neutral-800 min-w-[65px] sm:min-w-[80px]">
-                  <span className="text-xl sm:text-3xl font-extrabold text-white font-mono block tabular-nums">
+                <div className="p-2 sm:p-4 rounded-xl bg-neutral-900/90 border border-neutral-800 flex-1 min-w-[54px] max-w-[80px]">
+                  <span className="text-lg sm:text-3xl font-extrabold text-white font-mono block tabular-nums">
                     {String(countdown.hours).padStart(2, '0')}
                   </span>
-                  <span className="text-[10px] sm:text-xs text-neutral-400 uppercase font-medium">Heures</span>
+                  <span className="text-[9px] sm:text-xs text-neutral-400 uppercase font-medium">Heures</span>
                 </div>
 
-                <span className="text-xl sm:text-2xl font-bold text-neutral-600">:</span>
+                <span className="text-sm sm:text-2xl font-bold text-neutral-600">:</span>
 
                 {/* Minutes */}
-                <div className="p-3 sm:p-4 rounded-xl bg-neutral-900/90 border border-neutral-800 min-w-[65px] sm:min-w-[80px]">
-                  <span className="text-xl sm:text-3xl font-extrabold text-white font-mono block tabular-nums">
+                <div className="p-2 sm:p-4 rounded-xl bg-neutral-900/90 border border-neutral-800 flex-1 min-w-[54px] max-w-[80px]">
+                  <span className="text-lg sm:text-3xl font-extrabold text-white font-mono block tabular-nums">
                     {String(countdown.minutes).padStart(2, '0')}
                   </span>
-                  <span className="text-[10px] sm:text-xs text-neutral-400 uppercase font-medium">Minutes</span>
+                  <span className="text-[9px] sm:text-xs text-neutral-400 uppercase font-medium">Minutes</span>
                 </div>
 
-                <span className="text-xl sm:text-2xl font-bold text-neutral-600">:</span>
+                <span className="text-sm sm:text-2xl font-bold text-neutral-600">:</span>
 
                 {/* Seconds */}
-                <div className="p-3 sm:p-4 rounded-xl bg-neutral-900/90 border border-violet-500/40 min-w-[65px] sm:min-w-[80px] shadow-sm shadow-purple-900/40">
-                  <span className="text-xl sm:text-3xl font-extrabold text-purple-400 font-mono block tabular-nums">
+                <div className="p-2 sm:p-4 rounded-xl bg-neutral-900/90 border border-violet-500/40 flex-1 min-w-[54px] max-w-[80px] shadow-sm shadow-purple-900/40">
+                  <span className="text-lg sm:text-3xl font-extrabold text-purple-400 font-mono block tabular-nums">
                     {String(countdown.seconds).padStart(2, '0')}
                   </span>
-                  <span className="text-[10px] sm:text-xs text-neutral-400 uppercase font-medium">Secondes</span>
+                  <span className="text-[9px] sm:text-xs text-neutral-400 uppercase font-medium">Secondes</span>
                 </div>
               </div>
 
@@ -138,14 +138,14 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onOpenCheckout, coun
           {/* CTA */}
           <button
             onClick={onOpenCheckout}
-            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:via-indigo-500 hover:to-blue-500 text-white text-base sm:text-lg font-bold tracking-wide shadow-xl shadow-violet-600/30 hover:shadow-violet-600/50 hover:scale-[1.02] active:scale-[0.98] transition-all inline-flex items-center justify-center gap-3 cursor-pointer group"
+            className="w-full sm:w-auto min-h-[52px] px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:via-indigo-500 hover:to-blue-500 text-white text-sm sm:text-lg font-bold tracking-wide shadow-xl shadow-violet-600/30 hover:shadow-violet-600/50 hover:scale-[1.02] active:scale-[0.98] transition-all inline-flex items-center justify-center gap-2.5 cursor-pointer group"
           >
-            <span>
+            <span className="text-center">
               {isExpired
                 ? `Obtenir la formation — ${currentPrice.toLocaleString('fr-FR')} FCFA`
                 : `Profiter de l'offre à ${currentPrice.toLocaleString('fr-FR')} FCFA`}
             </span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-5 h-5 flex-shrink-0 group-hover:translate-x-1 transition-transform" />
           </button>
 
           <p className="text-[11px] text-neutral-400 mt-3">

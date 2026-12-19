@@ -29,15 +29,15 @@ export const ContactSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Big WhatsApp CTA Button */}
+        {/* Big WhatsApp CTA Button - minimum 52px touch target */}
         <div className="mb-10">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-base sm:text-lg font-bold shadow-lg shadow-emerald-950/50 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+            className="w-full sm:w-auto min-h-[52px] inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-base sm:text-lg font-bold shadow-lg shadow-emerald-950/50 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer select-none"
           >
-            <MessageCircle className="w-5 h-5 fill-white" />
+            <MessageCircle className="w-5 h-5 fill-white flex-shrink-0" />
             <span>💬 Nous contacter sur WhatsApp</span>
           </a>
           <p className="text-xs text-neutral-400 mt-2">
@@ -46,7 +46,7 @@ export const ContactSection: React.FC = () => {
         </div>
 
         {/* Contact Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left max-w-2xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-left max-w-2xl mx-auto">
           
           {/* Numéro Principal */}
           <div className="p-4 rounded-xl bg-neutral-900/60 border border-neutral-800">
@@ -58,7 +58,7 @@ export const ContactSection: React.FC = () => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-semibold text-white hover:text-purple-300 transition-colors block font-mono"
+              className="min-h-[44px] flex items-center text-sm font-semibold text-white hover:text-purple-300 transition-colors font-mono"
             >
               {PRODUCT.whatsappFormatted}
             </a>
@@ -74,7 +74,7 @@ export const ContactSection: React.FC = () => {
               href={whatsappSecondaryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-semibold text-white hover:text-blue-300 transition-colors block font-mono"
+              className="min-h-[44px] flex items-center text-sm font-semibold text-white hover:text-blue-300 transition-colors font-mono"
             >
               {PRODUCT.whatsappSecondaryFormatted}
             </a>
@@ -88,7 +88,7 @@ export const ContactSection: React.FC = () => {
             </div>
             <a
               href={`mailto:${PRODUCT.email}`}
-              className="text-xs sm:text-sm font-semibold text-white hover:text-emerald-300 transition-colors block truncate"
+              className="min-h-[44px] flex items-center text-xs sm:text-sm font-semibold text-white hover:text-emerald-300 transition-colors truncate"
             >
               {PRODUCT.email}
             </a>

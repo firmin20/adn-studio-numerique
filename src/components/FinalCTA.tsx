@@ -43,14 +43,14 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenCheckout, isOfferExpir
           )}
         </div>
 
-        {/* Large Action Button */}
+        {/* Large Action Button - minimum 54px touch target */}
         <div>
           <button
             onClick={onOpenCheckout}
-            className="w-full sm:w-auto px-10 py-5 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:via-indigo-500 hover:to-blue-500 text-white text-lg sm:text-xl font-bold tracking-wide shadow-2xl shadow-violet-600/40 hover:shadow-violet-600/60 hover:scale-[1.02] active:scale-[0.98] transition-all inline-flex items-center justify-center gap-3 cursor-pointer group"
+            className="w-full sm:w-auto min-h-[54px] px-6 sm:px-10 py-4 sm:py-5 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:via-indigo-500 hover:to-blue-500 text-white text-base sm:text-xl font-bold tracking-wide shadow-2xl shadow-violet-600/40 hover:shadow-violet-600/60 hover:scale-[1.02] active:scale-[0.98] transition-all inline-flex items-center justify-center gap-2.5 sm:gap-3 cursor-pointer group"
           >
             <span>🚀 Obtenir ma formation</span>
-            <ArrowRight className="w-6 h-6 group-hover:translate-x-1.5 transition-transform" />
+            <ArrowRight className="w-5 sm:w-6 h-5 sm:h-6 flex-shrink-0 group-hover:translate-x-1.5 transition-transform" />
           </button>
 
           {/* Trust points */}
